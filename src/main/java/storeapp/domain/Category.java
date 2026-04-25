@@ -39,4 +39,9 @@ public class Category {
     public void setState(boolean state) {
         this.state = state;
     }
+
+    @Override
+    public String toString(){
+        return "Id: " + idCategory + " | Nombre: " + description + " | Estado: " + (state ? "Activa" : "Inactiva");
+    }
 }

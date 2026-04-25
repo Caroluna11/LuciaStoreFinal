@@ -4,9 +4,13 @@ import storeapp.domain.Customer;
 import storeapp.services.CustumerServiceImpl;
 import storeapp.utils.CustomerFormValidation;
 import storeapp.view.AdminView;
+import storeapp.view.CategoryView;
 import storeapp.view.CustomerView;
+import storeapp.view.ProductView;
 
 import java.util.Scanner;
+
+
 
 public class MenuApp {
 
@@ -14,10 +18,13 @@ public class MenuApp {
     Scanner sc = new Scanner(System.in);
     private final CustomerView customerView;
     private final AdminView adminView;
-
-    public MenuApp(CustomerView customerView, AdminView adminView) {
+    private final ProductView productView;
+    private final CategoryView categoryView;
+    public MenuApp(CustomerView customerView, AdminView adminView, ProductView productView, CategoryView categoryView) {
         this.customerView = customerView;
         this.adminView = adminView;
+        this.productView=productView;
+        this.categoryView = categoryView;
     }
 
     public void showMainMenu(){
@@ -127,8 +134,19 @@ public class MenuApp {
                     break;
                 case 3:
                     System.out.println("Modificar mi perfil");
-                    customerView.updateCustumer();
+                    customerView.updateCustomer();
                     break;
+                case 4:
+                    System.out.println("Ver perfiles");
+                    customerView.getAllCustomers();
+                    break;
+                case 5:
+                    System.out.println("Eliminar perfil");
+                    customerView.deleteCustomer();
+                    break;
+                case 6:
+                    System.out.println("Volviendo al menu anterior");
+                    return;
                 default:
                     System.out.println("Opcion no valida, por favor seleccione una opcion valida");
             }
@@ -160,7 +178,7 @@ public class MenuApp {
                     break;
                 case 3:
                     System.out.println("Modificar perfil");
-                    customerView.updateCustumer();
+                    customerView.updateCustomer();
                     break;
                 case 4:
                     System.out.println("Ver perfiles");
@@ -175,4 +193,76 @@ public class MenuApp {
             }
         }
     }
+public void productMenuAdmin(){
+    while(true){
+        System.out.println("Menu de los productos");
+        System.out.println("1. Crear producto 2. Ver producto por Id 3. Modificar producto  4. Ver todos los productos 5. eliminar 6. Salir ");
+        int option= CustomerFormValidation.validateInt("Seleccione una opción");
+
+        switch (option){
+            case 1:
+                System.out.println("Crear Producto");
+                productView.createProduct();
+                break;
+            case 2:
+                System.out.println("Ver producto por id");
+                productView.getProductById();
+                break;
+            case 3 :
+                System.out.println("Modificar producto");
+                productView.updateProduct();
+                break;
+            case 4 :
+                System.out.println("Ver todos los productos");
+                productView.getAllProducts();
+                break;
+            case 5:
+                System.out.println("Borrar los productos");
+                productView.deleteProduct();
+                break;
+            case 6:
+                System.out.println("Volviendo al menu anterior");
+                return;
+            default:
+                System.out.println("Opcion no valida, ingrese un numero del 1 al 6a");
+
+
+        }
+
+
+    }
+
+
+
+
+}
+
+
+
+
+public void categoryMenuAdmin() {
+    while (true) {
+        System.out.println("Menu Categorias");
+        System.out.println("1. Ver todas  2. Crear categoría  3. Modificar categoría  4. Salir");
+
+        int option = CustomerFormValidation.validateInt("Seleccione una opción");
+
+        switch (option) {
+            case 1:
+                categoryView.getAllCategories();
+                break;
+            case 2:
+                categoryView.createCategory();
+                break;
+            case 3:
+                categoryView.updateCategory();
+                break;
+            case 4:
+                System.out.println("Volviendo al menu anterior");
+                return;
+            default:
+                System.out.println("Opcion no valida");
+        }
+    }
+}
 }

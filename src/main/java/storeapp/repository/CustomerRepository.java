@@ -79,5 +79,14 @@ public class CustomerRepository {
 
     }
 
+    public boolean existsById(int id){
+        for(Customer customer : customers){
+            if(customer.getId() == id){
+                return true;
+            }
+        }
+        return false;
+    }
+
 
 }

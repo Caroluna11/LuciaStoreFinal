@@ -13,8 +13,8 @@ public interface CustumerService {
     public Optional<Customer> getCustomerByEmail(String email);
     public Customer updateCustomer(int id);
     public void deleteCustomer(int id);
+    public boolean existsById(int id);
 
 
-
-
+    List<Customer> getAllCustomers();
 }

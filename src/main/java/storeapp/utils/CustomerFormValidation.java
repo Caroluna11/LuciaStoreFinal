@@ -95,6 +95,25 @@ public class CustomerFormValidation {
 
     }
 
+    public static int validatePositiveInt(String prompt) {
+        while (true) {
+            int value = validateInt(prompt);
+            if (value > 0) {
+                return value;
+            }
+            System.out.println("Error: el valor debe ser mayor a cero, intente de nuevo");
+        }
+    }
+
+    public static double validatePositiveDouble(String prompt) {
+        while (true) {
+            double value = validateDouble(prompt);
+            if (value > 0) {
+                return value;
+            }
+            System.out.println("Error: el valor debe ser mayor a cero, intente de nuevo");
+        }
+    }
 
 
     public static boolean validateCustomerForm(String name, String email, String phone) {

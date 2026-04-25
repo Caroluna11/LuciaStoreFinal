@@ -4,6 +4,7 @@ import storeapp.domain.Customer;
 import storeapp.repository.CustomerRepository;
 import storeapp.utils.CustomerFormValidation;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 
@@ -18,43 +19,41 @@ public class CustumerServiceImpl implements CustumerService {
         this.customerRepository = customerRepository;
 
     }
+    @Override
+    public List<Customer> getAllCustomers() {
+        return customerRepository.findAllCustomers();
+    }
+
+    @Override
+    public boolean existsById(int id) {
+        return customerRepository.existsById(id);
+    }
 
     @Override
     public Customer createCustomer() {
 
         Customer customer = new Customer();
 
-        String prompt = "Ingrese el id del cliente";
-        customer.setId(CustomerFormValidation.validateInt(prompt));
+        int id;
+        while (true) {
+            id = CustomerFormValidation.validateInt("Ingrese el id del cliente");
+            if (customerRepository.existsById(id)) {
+                System.out.println("Error: ya existe un cliente con ese id, intente con otro");
+            } else {
+                break;
+            }
+        }
+        customer.setId(id);
 
+        customer.setName(CustomerFormValidation.validateString("Ingrese el nombre del cliente"));
+        customer.setLastName(CustomerFormValidation.validateString("Ingrese el apellido del cliente"));
+        customer.setEmail(CustomerFormValidation.validateString("Ingrese el email del cliente"));
+        customer.setPassword(CustomerFormValidation.validateString("Ingrese el password del cliente"));
+        customer.setStatus(CustomerFormValidation.validateBoolean("Estado del cliente (true = activo / false = inactivo)"));
+        customer.setQuote(CustomerFormValidation.validatePositiveDouble("Ingrese el cupo del cliente"));
+        customer.setCustomerType(CustomerFormValidation.validateString("Ingrese el tipo de cliente"));
 
-        System.out.println("Ingrese el nombre del cliente");
-        String name = sc.nextLine();
-        customer.setName(name);
-
-        System.out.println("INgrese el apellido");
-        String lastName = sc.nextLine();
-        customer.setLastName(lastName);
-
-        System.out.println("ingrese el email");
-        String email = sc.nextLine();
-        customer.setEmail(email);
-
-        System.out.println("Ingrese el password ");
-        String password = sc.nextLine();
-        customer.setPassword(password);
-
-        System.out.println("Estado Cliente ");
-
-        customer.setStatus(CustomerStateSelector.selectCustomerState());
-
-        System.out.println("Cupo");
-        double quote = sc.nextDouble();
-        customer.setQuote(quote);
-        sc.nextLine();
-
-        System.out.println("Tipo de Cliente");
-        customer.setCustomerType(CustomerTypeSelector.selectTypeCustomer());
+        System.out.println("Cliente creado de forma exitosa");
 
         return customerRepository.saveCustomer(customer);
     }
